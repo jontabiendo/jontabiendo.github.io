@@ -136,8 +136,26 @@
 								<h4>9 Door Dungeon: </h4>
 								<a href="https://jontabiendo.github.io/9DoorDungeon-Play/" target="_blank" rel="noopener noreferrer"><span class="image main"><img src="images/9DD_Cover_Screen.jpg" alt=""></span></a>
 								<p>9 Door Dungeon is a 2D platform fighting game I created as a solo-developer for the 9 day game jam hosted by Buffalo Game Space. As a solo-developer I had the opportunity to have complete ownership over the game and bore all the responsibility of designing, planning and building the game. I used Phaser, a JavaScript game engine for the browser, for the first time and gained a lot of knowledge and practice researching new docs and issues/solutions other developers faced when facing similar obstacles.</p>
-								<p>2D game assets were acquired from <a href="https://craftpix.net/" target="_blank">CraftPix.com</a>, backgrounds and splash art was made with <a href="https://app.leonardo.ai/" target="_blank">Leonardo.ai</a>, and music was acquired from <a href="https://www.epidemicsound.com/" target="_blank">EpidemicSound.com</a>.</p>
-								<p>I'm now rebuilding 9 Door Dungeon from scratch in Phaser 4, and you can play the newest version right in your browser.</p>
+								<p>In the original jam version, 2D game assets were acquired from <a href="https://craftpix.net/" target="_blank">CraftPix.com</a>, backgrounds and splash art were made with <a href="https://app.leonardo.ai/" target="_blank">Leonardo.ai</a>, and music was acquired from <a href="https://www.epidemicsound.com/" target="_blank">EpidemicSound.com</a>.</p>
+								<p>When I came back to the game to add the remaining doors, I audited the code and found that the shortcuts I took to finish in nine days had stacked up:</p>
+								<ul>
+									<li>Broken fights - A half-finished refactor left the robot fight frozen on its first frame, and the samurai fight had no hit detection, so it couldn't be won.</li>
+									<li>Event listeners piling up - Holding the shoot key added a new listener every frame, so one second of holding fired about 60 shots at once. The robot's death logic ran 60 times and started the next scene 60 times.</li>
+									<li>Timing tied to the screen - The robot's cooldowns counted frames, so it fired 4 times as often on a 144 Hz monitor as on a 60 Hz one.</li>
+									<li>Progress that didn't stick - Upgrades were saved under one key and read under another, so they never reached the next fight.</li>
+									<li>Copied code - Each fight was its own scene file (the robot fight alone was 633 lines), so nine doors would have meant nine copies of the same logic.</li>
+									<li>Heavy downloads - The build was about 27 MB, 19 MB of it audio, including a song that loaded and never played.</li>
+								</ul>
+								<p>Rather than patch each bug, I rebuilt the game from scratch in Phaser 4 with Vite, designed so these problems can't come back. The new version is split into four layers (scenes, game systems, shared core services and content data), and code only ever calls down a layer. How the new systems work, and why:</p>
+								<ul>
+									<li>Fixed 60-tick clock - All gameplay counts fixed ticks instead of screen frames, so speed, cooldowns and fire rate are the same on any monitor.</li>
+									<li>One fight scene driven by data - Each of the 9 enemies and 9 power-ups is a data file read by shared code, and one AI brain runs every enemy, so adding an enemy means adding data instead of copying a scene.</li>
+									<li>One owner for each risky job - Only the scene director changes scenes, only the save store touches saved data, and the event bus removes a scene's listeners when it closes, so a win or a death is handled exactly once.</li>
+									<li>Responsive controls - Inputs are buffered for about 100 ms so an early press still counts, and the player can move and attack at the same time.</li>
+									<li>Testable fight logic - The fight simulation is plain JavaScript kept separate from Phaser, so whole fights run in more than 200 automated tests, and a seeded random number generator lets me replay any run while debugging.</li>
+									<li>Lighter build - I replaced the licensed music with original chiptune tracks generated in code, which cut the audio from about 19 MB to about 1 MB.</li>
+								</ul>
+								<p>Every update to the main branch now builds and publishes the game automatically. You can play the latest version right in your browser by clicking the cover image above.</p>
 								<h4>CuckooClimb: </h4>
 								<a href="https://thezas.itch.io/cuckoo-climb" target="_blank" rel="noopener noreferrer"><span class="image main"><img src="images/Cuckoo_Clock-export.png" alt="" /></span></a>
 								<p>CuckooClimb is a 2D platform game that I created with a small team of developers during the 19th Bufallo Game Jam, a 48-hour event where different teams created video games from scratch. We built CuckooClimb with Unity in C# to integrate the assets our artists created with our game environment and mechanics.</p>
