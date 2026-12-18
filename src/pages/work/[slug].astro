@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import ArchitectureCompare from '../../components/ArchitectureCompare.astro';
+
+export async function getStaticPaths() {
+  const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return featured.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: featured[(i + 1) % featured.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<CaseStudyLayout
+  title={d.title}
+  summary={d.summary}
+  level={d.order}
+  kind={d.kind}
+  status={d.status}
+  image={d.image}
+  imageAlt={d.imageAlt}
+  tools={d.tools}
+  links={d.links}
+  problem={d.problem}
+  role={d.role}
+  result={d.result}
+  timeline={d.timeline}
+>
+  {entry.id === '9-door-dungeon' && <ArchitectureCompare slot="before" />}
+  <Content />
+  <Fragment slot="next">
+    Next level: <a href={`/work/${next.id}/`}>{next.data.title}</a> · <a href="/work/">All work</a>
+  </Fragment>
+</CaseStudyLayout>

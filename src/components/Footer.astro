@@ -1,0 +1,37 @@
+---
+import PixelLabel from './PixelLabel.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer stage">
+  <div class="wrap grid">
+    <section aria-labelledby="how-built">
+      <PixelLabel as="p">How I built this</PixelLabel>
+      <h2 id="how-built" class="sr-only">How I built this site</h2>
+      <p class="muted">
+        This site is built with <a href="https://astro.build/">Astro</a> and published to GitHub Pages
+        by a GitHub Action. The fox in the corner is a chat guide I built with Claude: ask it about my
+        work and it will point you to the right page.
+        The code for <a href="https://github.com/jontabiendo/jontabiendo.github.io">this site</a> and
+        the <a href="https://github.com/jontabiendo/portfolio-guide">chat guide</a> is on GitHub.
+      </p>
+    </section>
+    <section aria-label="Elsewhere">
+      <ul class="links">
+        <li><a href="https://github.com/jontabiendo">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jonathan-tabiendo-908580125/">LinkedIn</a></li>
+        <li><a href="https://wellfound.com/u/jonathan-tabiendo">Wellfound</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="muted small">© {year} Jonathan Tabiendo · Buffalo, NY</p>
+    </section>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding: 3rem 0 4.5rem; border-top: 4px solid var(--fox); }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
+  .links { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.4rem; }
+  .small { font-size: 0.85rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+</style>

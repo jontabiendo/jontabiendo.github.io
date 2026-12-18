@@ -1,0 +1,44 @@
+---
+// The same summary box opens every case study, so readers can skim.
+interface Props {
+  problem?: string;
+  role?: string;
+  tools: string[];
+  result?: string;
+  timeline?: string;
+}
+const { problem, role, tools, result, timeline } = Astro.props;
+const rows = [
+  ['Problem', problem],
+  ['My role', role],
+  ['Result', result],
+  ['Timeline', timeline],
+].filter(([, v]) => v) as [string, string][];
+---
+<aside class="summary" aria-label="Project summary">
+  <dl>
+    {rows.map(([k, v]) => (
+      <div class="row"><dt>{k}</dt><dd>{v}</dd></div>
+    ))}
+    <div class="row">
+      <dt>Tools</dt>
+      <dd><ul class="tags">{tools.map((t) => <li>{t}</li>)}</ul></dd>
+    </div>
+  </dl>
+</aside>
+
+<style>
+  .summary {
+    background: #fff;
+    border: 2px solid var(--night);
+    box-shadow: 6px 6px 0 var(--teal);
+    padding: 1.25rem 1.5rem;
+    margin: 0 0 2.5rem;
+  }
+  dl { margin: 0; display: grid; gap: 0.9rem; }
+  .row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+  dt { font-weight: 700; font-size: 0.9rem; color: var(--teal-ink); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.1rem; }
+  dd { margin: 0; }
+  .tags li { opacity: 1; color: var(--ink-2); }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>

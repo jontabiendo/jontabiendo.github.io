@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixelLabel from '../../components/PixelLabel.astro';
+import ProjectList from '../../components/ProjectList.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured);
+const others = all.filter((p) => !p.data.featured);
+---
+<BaseLayout title="Work" description="Projects by Jonathan Tabiendo: games, web apps and data.">
+  <div class="page">
+    <PixelLabel as="p" tone="ink">Quest log</PixelLabel>
+    <h1>Work</h1>
+    <p class="lede">Three projects have full case studies. The rest are team projects, game jams and the apps I built while learning.</p>
+    <p class="note"><small>Some sites run on free hosting and may take a couple of minutes to wake up.</small></p>
+
+    <h2>Case studies</h2>
+    <ProjectList projects={featured} showImages />
+
+    <h2>More projects</h2>
+    <ProjectList projects={others} showImages />
+  </div>
+</BaseLayout>
+
+<style>
+  .page { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-top: 0.4rem; }
+  h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+  .lede { font-size: 1.2rem; color: var(--ink-2); }
+  .note { color: var(--ink-2); }
+</style>
