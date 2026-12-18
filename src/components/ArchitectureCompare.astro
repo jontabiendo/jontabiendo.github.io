@@ -1,0 +1,51 @@
+---
+// 9 Door Dungeon: the jam version next to the rebuild, to show growth.
+const then = [
+  'One scene file per fight (the robot fight alone was 633 lines)',
+  'Cooldowns counted screen frames',
+  'Listeners added every frame and never removed',
+  'Saves written under one key and read under another',
+];
+const layers = [
+  ['Scenes', 'what the player sees'],
+  ['Game systems', 'combat, AI, power-ups'],
+  ['Core services', 'scene director, save store, event bus, 60-tick clock'],
+  ['Content data', '9 enemies and 9 power-ups as data files'],
+];
+---
+<figure class="compare" aria-labelledby="compare-cap">
+  <div class="col">
+    <h3>Jam version</h3>
+    <ul class="then">{then.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="col">
+    <h3>Rebuild</h3>
+    <ol class="layers">
+      {layers.map(([name, desc]) => (
+        <li><strong>{name}</strong><span>{desc}</span></li>
+      ))}
+    </ol>
+    <p class="note">Code only calls down a layer.</p>
+  </div>
+  <figcaption id="compare-cap">How the code was organized in the 9-day jam version and after the rebuild.</figcaption>
+</figure>
+
+<style>
+  .compare {
+    margin: 0 0 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+  }
+  .col { background: #fff; border: 2px solid var(--night); padding: 1rem 1.2rem; }
+  h3 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+  .then { margin: 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 0.98rem; }
+  .then li { margin-bottom: 0.45rem; }
+  .layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .layers li {
+    display: grid; gap: 0.1rem; padding: 0.5rem 0.75rem;
+    background: var(--parchment); border-left: 6px solid var(--teal); font-size: 0.95rem;
+  }
+  .layers li:first-child { border-left-color: var(--fox); }
+  .layers span { color: var(--ink-2); font-size: 0.88rem; }
+  .note { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--ink-2); }
+  figcaption { grid-column: 1 / -1; font-size: 0.88rem; color: var(--ink-2); }
+  @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+</style>

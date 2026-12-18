@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelLabel from '../components/PixelLabel.astro';
+import Timeline from '../components/Timeline.astro';
+---
+<BaseLayout title="About" description="How Jonathan Tabiendo's skills have grown, from App Academy to now.">
+  <div class="page">
+    <PixelLabel as="p" tone="ink">Character sheet</PixelLabel>
+    <h1>About me</h1>
+    <div class="intro">
+      <img src="/images/jonathan.jpg" alt="Jonathan Tabiendo" width="320" height="320" />
+      <div>
+        <p>
+          I'm a full-stack software engineer in Buffalo, NY, and I love telling the story behind what I build.
+          I graduated from App Academy's online Software Developer bootcamp on August 4, 2023, and I've kept
+          sharpening my skills with a wide range of projects since.
+        </p>
+        <p>
+          I'm a fast learner and very adaptable. I like tackling hard problems on my own, and I welcome input
+          from my peers to deliver the best product possible. I also love data and using it to make informed decisions.
+        </p>
+        <p>When I'm not programming, I love going outside on adventures, working out, cooking and playing video games with my friends.</p>
+      </div>
+    </div>
+
+    <h2>Then and now</h2>
+    <div class="compare">
+      <div class="col">
+        <h3>At App Academy</h3>
+        <ul>
+          <li>Learning JavaScript, React, Redux, Python and PostgreSQL</li>
+          <li>Building apps to a bootcamp's spec</li>
+          <li>First team project, EpicEats, where I did a lot of the debugging</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Now</h3>
+        <ul>
+          <li>Designing systems so whole classes of bugs can't come back</li>
+          <li>Building for a real client, from their vision to the finished site</li>
+          <li>Turning large datasets into models a business could use</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>My path so far</h2>
+    <Timeline />
+  </div>
+</BaseLayout>
+
+<style>
+  .page { max-width: var(--read); margin: 0 auto; padding: 2.5rem 1.5rem 4rem; font-size: 1.125rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-top: 0.4rem; }
+  h2 { font-size: 1.6rem; margin: 3rem 0 1rem; }
+  .intro { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: start; }
+  .intro img { width: 9rem; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--night); box-shadow: 5px 5px 0 var(--fox); }
+  .intro p { margin-top: 0; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .col { background: #fff; border: 2px solid var(--night); padding: 1rem 1.2rem; }
+  .col:last-child { border-color: var(--teal-ink); box-shadow: 5px 5px 0 var(--teal); }
+  h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+  ul { margin: 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  @media (max-width: 600px) { .intro, .compare { grid-template-columns: 1fr; } }
+</style>

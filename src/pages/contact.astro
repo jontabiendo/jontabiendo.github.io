@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelLabel from '../components/PixelLabel.astro';
+const links = [
+  { label: 'Email', value: 'jontabiendo@gmail.com', href: 'mailto:jontabiendo@gmail.com' },
+  { label: 'GitHub', value: 'github.com/jontabiendo', href: 'https://github.com/jontabiendo' },
+  { label: 'LinkedIn', value: 'Jonathan Tabiendo', href: 'https://www.linkedin.com/in/jonathan-tabiendo-908580125/' },
+  { label: 'Wellfound', value: 'jonathan-tabiendo', href: 'https://wellfound.com/u/jonathan-tabiendo' },
+];
+---
+<BaseLayout title="Contact" description="How to reach Jonathan Tabiendo.">
+  <div class="page">
+    <PixelLabel as="p" tone="ink">Multiplayer</PixelLabel>
+    <h1>Let's talk</h1>
+    <p class="lede">I'm based in Buffalo, NY. Email is the fastest way to reach me.</p>
+    <ul class="links">
+      {links.map((l) => (
+        <li><span class="k">{l.label}</span><a href={l.href}>{l.value}</a></li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { max-width: var(--read); margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-top: 0.4rem; }
+  .lede { font-size: 1.2rem; color: var(--ink-2); }
+  .links { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.75rem; }
+  .links li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; background: #fff; border: 2px solid var(--night); padding: 0.9rem 1.2rem; font-size: 1.1rem; }
+  .k { font-weight: 700; color: var(--teal-ink); }
+  @media (max-width: 480px) { .links li { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>
