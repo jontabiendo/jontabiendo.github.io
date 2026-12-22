@@ -1,7 +1,7 @@
 ---
 // Small pixel-font label, like "LEVEL 1". Never used for headings or paragraphs.
-interface Props { tone?: 'teal' | 'fox' | 'lilac' | 'ink'; as?: 'span' | 'p' }
-const { tone = 'teal', as: Tag = 'span' } = Astro.props;
+interface Props { tone?: 'gold' | 'mist' | 'ink'; as?: 'span' | 'p' }
+const { tone = 'gold', as: Tag = 'span' } = Astro.props;
 ---
 <Tag class={`pixel-label tone-${tone}`}><slot /></Tag>
 
@@ -15,8 +15,7 @@ const { tone = 'teal', as: Tag = 'span' } = Astro.props;
     text-transform: uppercase;
     margin: 0;
   }
-  .tone-teal { color: var(--teal); }
-  .tone-fox { color: var(--fox); }
-  .tone-lilac { color: var(--lilac); }
-  .tone-ink { color: var(--teal-ink); }
+  .tone-gold { color: var(--gold); }
+  .tone-mist { color: var(--mist-2); }
+  .tone-ink { color: var(--malachite); }
 </style>

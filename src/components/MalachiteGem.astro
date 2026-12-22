@@ -1,0 +1,32 @@
+---
+// Pixel-art slice of banded malachite for the home page hero. Decoration only.
+const quarter = [[4, -12], [4, -11], [7, -11], [7, -9], [9, -9], [9, -7], [11, -7], [11, -4], [12, -4]];
+const turn = ([x, y]: number[]) => [-y, x];
+const sides = [quarter];
+for (let i = 0; i < 3; i++) sides.push(sides[i].map(turn));
+const points = sides.flat().map((p) => p.join(',')).join(' ');
+
+// Outside to center: size, drift toward the lower left, color
+const bands: [number, number, string][] = [
+  [1, 0, 'gold'],
+  [0.94, 0, 'malachite-deep'],
+  [0.84, 0.2, 'malachite-bright'],
+  [0.75, 0.4, 'malachite'],
+  [0.62, 0.7, 'band-light'],
+  [0.55, 0.9, 'band-mid'],
+  [0.41, 1.2, 'malachite-deep'],
+  [0.28, 1.4, 'malachite-bright'],
+  [0.14, 1.5, 'gold'],
+];
+---
+<svg class="gem" viewBox="-13 -13 26 26" shape-rendering="crispEdges" aria-hidden="true">
+  <polygon points={points} transform="translate(0.8 0.8)" style="fill: var(--brown)" />
+  {bands.map(([size, drift, color]) => (
+    <polygon points={points} transform={`translate(${-drift} ${drift}) scale(${size})`} style={`fill: var(--${color})`} />
+  ))}
+</svg>
+
+<style>
+  .gem { --band-light: #7fddb0; --band-mid: #138a5e; display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+  @media (max-width: 860px) { .gem { max-width: 16rem; } }
+</style>

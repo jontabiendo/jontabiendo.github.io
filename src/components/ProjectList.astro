@@ -28,12 +28,12 @@ const { projects, showImages = false } = Astro.props;
   .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
   .item {
     display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start;
-    background: #fff; border: 2px solid var(--night); padding: 1rem 1.25rem;
+    background: #fff; border: 2px solid var(--brown); padding: 1rem 1.25rem;
   }
   .item:not(:has(img)) { grid-template-columns: 1fr; }
-  img { width: 10rem; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--night); }
+  img { width: 10rem; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--brown); }
   h3 { font-size: 1.2rem; margin: 0 0 0.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
-  .status { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; background: var(--parchment-2); border-radius: var(--radius); color: var(--ink-2); }
+  .status { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; background: var(--mist-2); border-radius: var(--radius); color: var(--ink-2); }
   p { margin: 0 0 0.6rem; color: var(--ink-2); }
   .tags li { color: var(--ink-2); }
   @media (max-width: 600px) { .item { grid-template-columns: 1fr; } img { width: 100%; } }
