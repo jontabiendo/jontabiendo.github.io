@@ -25,13 +25,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 </header>
 
 <style>
+  .site-header { background: var(--brown); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; padding-bottom: 1.1rem; flex-wrap: wrap; }
-  .brand { font-weight: 700; color: var(--parchment) !important; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; }
+  .brand { font-weight: 700; color: #fff !important; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; }
   .brand-mark {
-    width: 14px; height: 14px; background: var(--fox);
-    box-shadow: 4px 4px 0 var(--teal);
+    width: 14px; height: 14px; background: var(--gold);
+    box-shadow: 4px 4px 0 var(--malachite-bright);
   }
   ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-  nav a { color: var(--lilac) !important; text-decoration: none; font-size: 0.95rem; padding: 0.25rem 0; }
-  nav a:hover, nav a[aria-current='page'] { color: var(--parchment) !important; border-bottom: 2px solid var(--fox); }
+  nav a { color: var(--mist-2) !important; text-decoration: none; font-size: 0.95rem; padding: 0.25rem 0; }
+  nav a:hover, nav a[aria-current='page'] { color: #fff !important; border-bottom: 2px solid var(--gold); }
 </style>

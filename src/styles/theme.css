@@ -1,17 +1,19 @@
 /* Pixel Quest theme: colors, type and shared pieces.
    Loud on the home page, calm on reading pages. */
 :root {
-  --night: #1d1a3a;
-  --night-2: #2a2652;
-  --parchment: #fff4e0;
-  --parchment-2: #f6e6c8;
-  --fox: #ff8a3d;
-  --fox-ink: #a8470f;   /* fox orange dark enough for text on parchment */
-  --teal: #2ec4b6;
-  --teal-ink: #0f6e66;
-  --lilac: #b8b2d6;
-  --ink: #1d1a3a;
-  --ink-2: #4a4568;
+  /* Main: malachite */
+  --malachite: #0a5f41;
+  --malachite-deep: #073d2a;
+  --malachite-bright: #22b07a;
+  --mist: #edf6f0;        /* pale green page background */
+  --mist-2: #ddf1e6;      /* soft text on dark, chips on light */
+  /* Accents: gold and brown */
+  --gold: #f4c752;        /* on dark backgrounds only, too light for text on white */
+  --brown: #4a2a18;
+  --copper: #c98b4b;
+  /* Text on light backgrounds */
+  --ink: #2b1810;
+  --ink-2: #5a4033;
 
   --font-head: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -32,7 +34,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--parchment);
+  background: var(--mist);
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -43,28 +45,30 @@ h1, h2, h3 {
   margin: 0 0 0.5em;
 }
 
-a { color: var(--fox-ink); text-underline-offset: 3px; }
-a:hover { color: var(--ink); }
+a { color: var(--malachite); text-underline-offset: 3px; }
+a:hover { color: var(--brown); }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--brown);
   outline-offset: 3px;
 }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
 
+.stage :focus-visible { outline-color: var(--gold); }
+
 .skip-link {
   position: absolute; left: -999px; top: 0;
-  background: var(--fox); color: var(--night); padding: 0.5rem 1rem; z-index: 10;
+  background: var(--gold); color: var(--ink); padding: 0.5rem 1rem; z-index: 10;
 }
 .skip-link:focus { left: 1rem; }
 
 /* Dark "stage" sections */
-.stage { background: var(--night); color: var(--parchment); }
-.stage a { color: var(--fox); }
-.stage a:hover { color: var(--parchment); }
+.stage { background: var(--malachite); color: #fff; }
+.stage a { color: var(--gold); }
+.stage a:hover { color: #fff; }
 .muted { color: var(--ink-2); }
-.stage .muted { color: var(--lilac); }
+.stage .muted { color: var(--mist-2); }
 
 /* Buttons */
 .btn {
@@ -74,12 +78,12 @@ a:hover { color: var(--ink); }
   border-radius: 0; border: 2px solid currentColor;
 }
 .btn-primary {
-  background: var(--fox); color: var(--night) !important; border-color: var(--fox);
+  background: var(--gold); color: var(--ink) !important; border-color: var(--gold);
   font-family: var(--font-pixel); font-size: 0.7rem; letter-spacing: 0.02em;
-  box-shadow: 4px 4px 0 var(--teal);
+  box-shadow: 4px 4px 0 var(--brown);
   transition: transform 0.1s, box-shadow 0.1s;
 }
-.btn-primary:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--teal); }
+.btn-primary:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--brown); }
 .btn-ghost { color: inherit !important; }
 
 /* Tool tags */

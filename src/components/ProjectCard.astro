@@ -12,7 +12,7 @@ interface Props {
   imageAlt: string;
 }
 const { slug, level, title, summary, kind, tools, image, imageAlt } = Astro.props;
-const accents = ['var(--fox)', 'var(--teal)', 'var(--lilac)'];
+const accents = ['var(--gold)', 'var(--malachite-bright)', 'var(--copper)'];
 const accent = accents[(level - 1) % accents.length];
 ---
 <article class="card" style={`--accent: ${accent}`}>
@@ -26,7 +26,7 @@ const accent = accents[(level - 1) % accents.length];
     )}
   </a>
   <div class="body">
-    <PixelLabel as="p" tone="lilac">Level {level} · {kind}</PixelLabel>
+    <PixelLabel as="p" tone="mist">Level {level} · {kind}</PixelLabel>
     <h3><a href={`/work/${slug}/`}>{title}</a></h3>
     <p class="muted">{summary}</p>
     <ul class="tags">{tools.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
@@ -38,24 +38,24 @@ const accent = accents[(level - 1) % accents.length];
   .card {
     position: relative;
     display: flex; flex-direction: column;
-    background: var(--night-2);
+    background: var(--malachite);
     border: 3px solid var(--accent);
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+    box-shadow: 6px 6px 0 var(--brown);
     transition: transform 0.12s;
   }
   .card:hover, .card:focus-within { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--accent); }
   .cover img, .placeholder { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 3px solid var(--accent); }
   .placeholder {
     display: flex; align-items: flex-end; gap: 6%; padding: 8% 10% 0;
-    background: repeating-linear-gradient(0deg, transparent 0 19px, rgba(184,178,214,0.15) 19px 20px), var(--night);
+    background: repeating-linear-gradient(0deg, transparent 0 19px, rgba(201,139,75,0.2) 19px 20px), var(--brown);
   }
   .placeholder span { flex: 1; background: var(--accent); }
   .body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
   h3 { font-size: 1.5rem; margin: 0; }
-  h3 a { color: var(--parchment) !important; text-decoration: none; }
+  h3 a { color: #fff !important; text-decoration: none; }
   /* Make the whole card clickable through the title link */
   h3 a::after { content: ''; position: absolute; inset: 0; }
   p { margin: 0; }
-  .tags { margin-top: auto; color: var(--lilac); }
-  .enter { font-family: var(--font-pixel); font-size: 0.6rem; color: var(--accent); margin-top: 0.4rem; }
+  .tags { margin-top: auto; color: var(--mist-2); }
+  .enter { font-family: var(--font-pixel); font-size: 0.6rem; color: var(--gold); margin-top: 0.4rem; }
 </style>
