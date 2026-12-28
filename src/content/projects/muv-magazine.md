@@ -1,6 +1,6 @@
 ---
 title: MUV Magazine
-summary: A new website for a Buffalo community magazine, a real client project that replaces their WordPress site with one built to their vision.
+summary: A new website for a Buffalo community magazine, a real client project that replaces their Squarespace site with one built to their vision.
 featured: true
 order: 2
 kind: Web app
@@ -11,9 +11,9 @@ tools: [JavaScript, React, Vite, Python, Django, Wagtail, PostgreSQL, Cloudflare
 links:
   - label: See it on staging
     href: https://muv-magazine-web.onrender.com
-problem: MUV's WordPress site was lackluster, with a lot of negative space and no concise design, and WordPress wasn't always intuitive for them.
+problem: MUV's Squarespace site was lackluster, with a lot of negative space and no concise design, and Squarespace wasn't always intuitive for them.
 role: Developer for a real client, from their ideas to the finished site
-result: The client has seen it on staging and loves it. It does everything they want, with a clean, clear interface, and they'll pay for hosting instead of a WordPress subscription.
+result: The client has seen it on staging and loves it. It does everything they want, with a clean, clear interface, and they'll pay for hosting instead of a Squarespace subscription.
 timeline: On staging now, launch next
 ---
 
@@ -21,7 +21,7 @@ MUV (Moving Underrepresented Voices) Magazine is a Buffalo, NY magazine that con
 
 ## The problem
 
-MUV was on WordPress, which isn't always the most intuitive. Their site was lackluster, with a lot of negative space and no concise design.
+MUV was on Squarespace, which isn't always the most intuitive. Their site was lackluster, with a lot of negative space and no concise design.
 
 ## What I built
 
@@ -33,7 +33,7 @@ The front end is a React + Vite single-page app, and the back end is a Wagtail C
 
 The client has seen it on the staging environment, and it isn't live yet. They love it. It looks a lot better, does everything they want and has a very clean, clear interface.
 
-It will also save them money in the long run, since they'll pay hosting fees instead of the whole WordPress subscription.
+It will also save them money in the long run, since they'll pay hosting fees instead of the whole Squarespace subscription.
 
 ## What's next
 
